@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para ti meu bem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #08040e;
+      background-image: radial-gradient(circle at 50% 42%, #2a0d28 0%, #12061b 55%, #06020b 100%);
+      color: #fff3f7;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .dot {
+      position: absolute;
+      bottom: -12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe4ec 0%, rgba(255, 92, 141, 0) 75%);
+      opacity: 0;
+      animation: subirLuz linear infinite;
+    }
+
+    @keyframes subirLuz {
+      0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.75;
+      }
+      80% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-96vh) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .scene {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 16px 16px 34px;
+    }
+
+    .rose-wrap {
+      width: 320px;
+      max-width: 90vw;
+      height: 450px;
+      max-height: 64vh;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+      shape-rendering: geometricPrecision;
+    }
+
+    /* Caule comprido subindo de baixo para cima */
+    .stem-clip-rect {
+      animation: crescerParaCima 2.1s cubic-bezier(0.22, 0.85, 0.28, 1) forwards;
+    }
+
+    @keyframes crescerParaCima {
+      from {
+        transform: translateY(340px);
+      }
+      to {
+        transform: translateY(0px);
+      }
+    }
+
+    /* Folhas e pétalas lisas */
+    .smooth-part {
+      opacity: 0;
+      transform: scale(0.15);
+      animation: abrirLiso 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .leaf-l {
+      transform-origin: 148px 330px;
+      animation-delay: 0.85s;
+    }
+
+    .leaf-r {
+      transform-origin: 152px 265px;
+      animation-delay: 1.15s;
+    }
+
+    .leaf-s {
+      transform-origin: 150px 205px;
+      animation-delay: 1.45s;
+    }
+
+    .sepals {
+      transform-origin: 150px 142px;
+      animation-delay: 1.65s;
+    }
+
+    .petals-back {
+      transform-origin: 150px 138px;
+      animation-delay: 1.85s;
+    }
+
+    .petals-mid {
+      transform-origin: 150px 134px;
+      animation-delay: 2.2s;
+    }
+
+    .petals-inner {
+      transform-origin: 150px 128px;
+      animation-delay: 2.55s;
+    }
+
+    .petals-heart {
+      transform-origin: 150px 122px;
+      animation-delay: 2.85s;
+    }
+
+    @keyframes abrirLiso {
+      from {
+        opacity: 0;
+        transform: scale(0.15);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Base com "Para ti meu bem" */
+    .base-area {
+      text-align: center;
+      margin-top: -4px;
+      z-index: 4;
+    }
+
+    .base-glow {
+      width: 195px;
+      height: 10px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(255, 92, 141, 0.8), transparent 75%);
+      opacity: 0;
+      animation: aparecerTexto 1s ease-out 0.25s forwards;
+    }
+
+    .dedication {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 8.2vw, 3.3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: #ffe3eb;
+      text-shadow:
+        0 0 12px rgba(255, 92, 141, 0.75),
+        0 0 28px rgba(190, 20, 68, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      animation: aparecerTexto 1.2s ease-out 0.5s forwards;
+    }
+
+    @keyframes aparecerTexto {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      opacity: 0;
+      animation: aparecerTexto 1s ease-out 3.1s forwards;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 175, 198, 0.35);
+      color: #ffe8ef;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: rgba(255, 92, 141, 0.22);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 2, 10, 0.76);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 25;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .card {
+      max-width: 355px;
+      width: 100%;
+      background: linear-gradient(165deg, #220c26 0%, #110616 100%);
+      border: 1px solid rgba(255, 160, 188, 0.38);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .card h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: #ffd6e2;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 1.12rem;
+      line-height: 1.55;
+      color: #fff3f7;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+
+  <main class="scene">
+    <div class="rose-wrap" id="roseWrap" title="Toque para florescer de novo">
+      <svg viewBox="0 0 300 440" aria-label="Rosa vermelha lisa">
+        <defs>
+          <clipPath id="clipCaule">
+            <rect class="stem-clip-rect" x="0" y="0" width="300" height="440" />
+          </clipPath>
+
+          <linearGradient id="cauleGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#144527" />
+            <stop offset="55%" stop-color="#29824e" />
+            <stop offset="100%" stop-color="#56c284" />
+          </linearGradient>
+
+          <linearGradient id="folhaGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#195732" />
+            <stop offset="60%" stop-color="#2f8a54" />
+            <stop offset="100%" stop-color="#66cc90" />
+          </linearGradient>
+
+          <linearGradient id="petalaExterna" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#6e0622" />
+            <stop offset="60%" stop-color="#b81038" />
+            <stop offset="100%" stop-color="#ff3b68" />
+          </linearGradient>
+
+          <linearGradient id="petalaMedia" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#8f092c" />
+            <stop offset="60%" stop-color="#de1847" />
+            <stop offset="100%" stop-color="#ff6b8b" />
+          </linearGradient>
+
+          <linearGradient id="petalaInterna" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#b50e38" />
+            <stop offset="55%" stop-color="#ff3b68" />
+            <stop offset="100%" stop-color="#ffa6ba" />
+          </linearGradient>
+
+          <linearGradient id="coracaoRosa" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#c9123f" />
+            <stop offset="60%" stop-color="#ff5c82" />
+            <stop offset="100%" stop-color="#ffe0e8" />
+          </linearGradient>
+        </defs>
+
+        <!-- Caule comprido subindo de baixo para cima -->
+        <g clip-path="url(#clipCaule)">
+          <path fill="none" stroke="url(#cauleGrad)" stroke-width="7.5" stroke-linecap="round"
+            d="M 150 434 C 142 365, 158 295, 150 225 C 145 182, 150 155, 150 138" />
+          <path fill="none" stroke="rgba(180, 245, 205, 0.28)" stroke-width="2" stroke-linecap="round"
+            d="M 148 432 C 140 365, 156 295, 148 225 C 143 182, 148 155, 148 138" />
+        </g>
+
+        <!-- Folhas lisas ao longo do caule comprido -->
+        <g class="smooth-part leaf-l">
+          <path fill="url(#folhaGrad)"
+            d="M 148 330 C 106 330, 68 298, 72 264 C 104 264, 136 290, 148 330 Z" />
+          <path fill="none" stroke="#123821" stroke-width="1.3" stroke-linecap="round"
+            d="M 146 328 C 120 306, 98 286, 78 269" />
+        </g>
+
+        <g class="smooth-part leaf-r">
+          <path fill="url(#folhaGrad)"
+            d="M 152 265 C 194 262, 230 228, 224 194 C 192 194, 162 224, 152 265 Z" />
+          <path fill="none" stroke="#123821" stroke-width="1.3" stroke-linecap="round"
+            d="M 154 263 C 178 240, 198 218, 218 199" />
+        </g>
+
+        <g class="smooth-part leaf-s">
+          <path fill="url(#folhaGrad)"
+            d="M 149 205 C 118 202, 92 178, 96 154 C 118 156, 140 176, 149 205 Z" />
+        </g>
+
+        <!-- Sépalas lisas na base da flor -->
+        <g class="smooth-part sepals">
+          <path fill="#267547" d="M 150 142 C 124 144, 102 130, 98 110 C 120 116, 136 126, 150 142 Z" />
+          <path fill="#267547" d="M 150 142 C 176 144, 198 130, 202 110 C 180 116, 164 126, 150 142 Z" />
+        </g>
+
+        <!-- Pétalas externas lisas -->
+        <g class="smooth-part petals-back">
+          <path fill="url(#petalaExterna)"
+            d="M 150 138 C 92 132, 62 84, 94 48 C 116 24, 145 66, 150 138 Z" />
+          <path fill="url(#petalaExterna)"
+            d="M 150 138 C 208 132, 238 84, 206 48 C 184 24, 155 66, 150 138 Z" />
+          <path fill="url(#petalaExterna)"
+            d="M 150 138 C 112 114, 106 46, 150 18 C 194 46, 188 114, 150 138 Z" />
+        </g>
+
+        <!-- Pétalas médias lisas -->
+        <g class="smooth-part petals-mid">
+          <path fill="url(#petalaMedia)"
+            d="M 150 135 C 102 120, 88 70, 122 40 C 140 24, 152 72, 150 135 Z" />
+          <path fill="url(#petalaMedia)"
+            d="M 150 135 C 198 120, 212 70, 178 40 C 160 24, 148 72, 150 135 Z" />
+        </g>
+
+        <!-- Pétalas internas lisas -->
+        <g class="smooth-part petals-inner">
+          <path fill="url(#petalaInterna)"
+            d="M 150 132 C 116 112, 112 64, 140 38 C 150 30, 153 78, 150 132 Z" />
+          <path fill="url(#petalaInterna)"
+            d="M 150 132 C 184 112, 188 64, 160 38 C 150 30, 147 78, 150 132 Z" />
+        </g>
+
+        <!-- Miolo liso da rosa -->
+        <g class="smooth-part petals-heart">
+          <path fill="url(#coracaoRosa)"
+            d="M 150 128 C 126 106, 128 68, 150 48 C 172 68, 174 106, 150 128 Z" />
+          <path fill="none" stroke="#fff0f4" stroke-width="1.8" stroke-linecap="round"
+            d="M 144 88 C 143 70, 157 66, 156 84 C 155 96, 145 98, 148 109" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="base-area">
+      <div class="base-glow"></div>
+      <h1 class="dedication">Para ti Dutchy</h1>
+      <div class="actions">
+        <button type="button" class="btn" id="btnReplay">Florescer de novo</button>
+        <button type="button" class="btn" id="btnNote">Ler mensagem</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="card">
+      <h2>Para ti Dutchy</h2>
+      <p>
+        Nessa página não tenho frase alguma, só quis te entregar uma rosa virtual kkk
+      </p>
+      <button type="button" class="btn" id="btnClose">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    const particles = document.getElementById('particles');
+    const roseWrap = document.getElementById('roseWrap');
+    const btnReplay = document.getElementById('btnReplay');
+    const btnNote = document.getElementById('btnNote');
+    const btnClose = document.getElementById('btnClose');
+    const modal = document.getElementById('modal');
+
+    for (let i = 0; i < 24; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      const tam = (Math.random() * 4.5 + 2).toFixed(1);
+      dot.style.width = tam + 'px';
+      dot.style.height = tam + 'px';
+      dot.style.left = (Math.random() * 100).toFixed(1) + '%';
+      dot.style.animationDuration = (Math.random() * 5 + 6.5).toFixed(1) + 's';
+      dot.style.animationDelay = (Math.random() * 5).toFixed(1) + 's';
+      particles.appendChild(dot);
+    }
+
+    // Reinicia a flor inteira (caule, folhas e pétalas) e o texto na base
+    function florescerDeNovo() {
+      const animadas = document.querySelectorAll('.stem-clip-rect, .smooth-part, .base-glow, .dedication, .actions');
+      animadas.forEach((el) => {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+      });
+    }
+
+    roseWrap.addEventListener('click', florescerDeNovo);
+    btnReplay.addEventListener('click', florescerDeNovo);
+    btnNote.addEventListener('click', () => modal.classList.add('open'));
+    btnClose.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
